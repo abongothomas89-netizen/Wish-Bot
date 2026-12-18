@@ -1,0 +1,33 @@
+services:
+  bot:
+    image: node:22-bookworm
+    working_dir: /app
+    env_file:
+      - ./.env.base44-defaults
+      - /run/base44/app.env
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - RENDER=true
+      - BASE44_PUBLIC_HOST_SUFFIX=${BASE44_PUBLIC_HOST_SUFFIX}
+    volumes:
+      - ./:/app
+      - bot_node_modules:/app/node_modules
+      - bot_data:/app/data
+    ports:
+      - "3000:3000"
+    command: >
+      sh -c "npm install --omit=dev &&
+             npx nodemon --watch index.js --watch lib --watch commands --watch settings.js
+             --exec 'node --no-warnings --expose-gc --max-old-space-size=1024 --max-semi-space-size=64 --experimental-global-webcrypto index.js'"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  bot_node_modules:
+  bot_data:

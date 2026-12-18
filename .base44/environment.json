@@ -1,0 +1,32 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/health",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d",
+  "secrets": [
+    {
+      "name": "SESSION_ID",
+      "description": "Optional WhatsApp session ID. Canonical format is OthuomaBOT:- followed by Base64-encoded JSON credentials; legacy FOXY-BOT and WOLF-BOT formats remain supported. Without SESSION_ID, QR/pairing login can be used.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "DATABASE_URL",
+      "description": "OPTIONAL. PostgreSQL connection string for persistent storage. Leave blank for SQLite-only mode.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "PAYSTACK_KEY",
+      "description": "OPTIONAL. Paystack secret key for M-Pesa STK push payments.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "PTERODACTYL_KEY",
+      "description": "OPTIONAL. Pterodactyl Application API key for panel commands.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "PTERODACTYL_URL",
+      "description": "OPTIONAL. Pterodactyl panel URL for panel commands.",
+      "requiredAtBoot": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "WISHBOT",
+  "description": "Wish-Bot WhatsApp bot with QR/pairing and SESSION_ID authentication",
+  "logo": "https://i.imgur.com/2cNKDke.png",
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "wishbot",
+    "baileys",
+    "session"
+  ],
+  "scripts": {
+    "start": "node --no-warnings --experimental-global-webcrypto index.js"
+  },
+  "env": {
+    "SESSION_ID": {
+      "description": "Optional WhatsApp session ID: OthuomaBOT:- followed by Base64-encoded JSON credentials. Legacy FOXY-BOT and WOLF-BOT formats remain supported.",
+      "value": "",
+      "required": false
+    },
+    "DATABASE_URL": {
+      "description": "OPTIONAL: PostgreSQL connection string for persistent storage. Supports Heroku Postgres, Supabase, Neon, Railway, etc. Format: postgres://user:password@host:5432/dbname?sslmode=require \u2014 Leave blank to run on SQLite only.",
+      "value": "",
+      "required": false
+    },
+    "PTERODACTYL_KEY": {
+      "description": "OPTIONAL: Your Pterodactyl Application API key (ptlc_...). Only needed if you use panel commands.",
+      "value": "",
+      "required": false
+    },
+    "PTERODACTYL_URL": {
+      "description": "OPTIONAL: Your Pterodactyl panel URL (e.g. https://panel.example.com). Only needed if you use panel commands.",
+      "value": "",
+      "required": false
+    },
+    "PAYSTACK_KEY": {
+      "description": "OPTIONAL: Your Paystack secret key (sk_live_... or sk_test_...). Only needed for M-Pesa STK push payments.",
+      "value": "",
+      "required": false
+    },
+    "BOT_PREFIX": {
+      "description": "OPTIONAL: Command prefix for the bot (e.g. . or ! or ?). Defaults to '.' if not set. Automatically updated when you use .setprefix.",
+      "value": ".",
+      "required": false
+    },
+    "BOT_MODE": {
+      "description": "OPTIONAL: Bot operating mode. Options: public, private, group, solo, sudo, super, buttons, channel. Defaults to 'public'. Automatically updated when you use .setmode.",
+      "value": "public",
+      "required": false
+    },
+    "BOT_NAME": {
+      "description": "Optional display name for the bot. Defaults to Wish-Bot.",
+      "value": "Wish-Bot",
+      "required": false
+    },
+    "BOT_TIMEZONE": {
+      "description": "OPTIONAL: Timezone for time/date display in menus (e.g. Africa/Lagos, Asia/Kolkata, America/New_York). Defaults to UTC. Automatically updated when you use .settimezone.",
+      "value": "UTC",
+      "required": false
+    },
+    "OWNER_NUMBER": {
+      "description": "OPTIONAL: Your WhatsApp number in international format without + (e.g. 2348012345678). Used to scope settings to your bot instance and grant owner privileges.",
+      "value": "",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku-community/apt"
+    },
+    {
+      "url": "heroku/nodejs"
+    },
+    {
+      "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest.git"
+    },
+    {
+      "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
+    }
+  ]
+}
